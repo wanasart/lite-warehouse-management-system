@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  client:
+    build:
+      context: ./client/lwms
+      dockerfile: Dockerfile.client
+    container_name: lwms-client
+    command: npm run dev -- -p 5050
+    ports: 
+      - "5050:5050"
+    volumes:
+      - ./client/lwms:/app
+      - /app/node_modules
+    env_file:
+      - client/lwms/.env.local
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.server
+    container_name: lwms-server
+    command: npm run dev
+    ports: 
+      - "5055:5055"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    env_file:
+      - .env
